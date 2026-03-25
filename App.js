@@ -1,12 +1,22 @@
 import "./global.css"
-import {StatusBar} from 'expo-status-bar';
-import {Text, View} from 'react-native';
+import {NavigationContainer} from "@react-navigation/native";
+import {createStackNavigator} from "@react-navigation/stack";
+
+import Home from "./app/home.js";
+import MyTitle from "./app/components/title";
 
 export default function App() {
+    const Stack = createStackNavigator();
+
     return (
-        <View className="flex-1 bg-blue-400 items-center justify-center">
-            <Text>Open up App.js to start working on your app!</Text>
-            <StatusBar style="auto"/>
-        </View>
+        <NavigationContainer>
+            <Stack.Navigator id="1">
+                <Stack.Screen
+                    name="Home"
+                    component={Home}
+                    options={{headerTitle: () => <MyTitle/>, headerTitleAlign: 'center',}}
+                />
+            </Stack.Navigator>
+        </NavigationContainer>
     );
 }
