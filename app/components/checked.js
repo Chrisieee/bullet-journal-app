@@ -1,8 +1,7 @@
 import Feather from '@expo/vector-icons/Feather';
 import {useState} from "react";
-import {Pressable} from "react-native";
 
-function Checked() {
+export function Checked() {
     const [isChecked, setIsChecked] = useState(false)
 
     return (
@@ -10,5 +9,3 @@ function Checked() {
                  color={"black"}/>
     )
 }
-
-export default Checked

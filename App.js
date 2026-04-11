@@ -1,22 +1,16 @@
 import "./global.css"
 import {NavigationContainer} from "@react-navigation/native";
-import {createStackNavigator} from "@react-navigation/stack";
 
-import Home from "./app/home.js";
-import MyTitle from "./app/components/title";
+import Tabs from "./app/components/tab-nav";
+import {GoalsProvider} from "./app/context/goals-context";
 
 export default function App() {
-    const Stack = createStackNavigator();
 
     return (
-        <NavigationContainer>
-            <Stack.Navigator id="1">
-                <Stack.Screen
-                    name="Home"
-                    component={Home}
-                    options={{headerTitle: () => <MyTitle/>, headerTitleAlign: 'center',}}
-                />
-            </Stack.Navigator>
-        </NavigationContainer>
+        <GoalsProvider>
+            <NavigationContainer>
+                <Tabs/>
+            </NavigationContainer>
+        </GoalsProvider>
     );
 }

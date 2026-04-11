@@ -1,5 +1,5 @@
 import {Text, View} from "react-native";
-import Checked from "./checked";
+import {Checked} from "./checked";
 
 function Checker() {
     return (
